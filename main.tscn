@@ -1,3 +1,26 @@
 [gd_scene format=3 uid="uid://dtxhm8vm6vmu4"]
 
+[ext_resource type="Texture2D" uid="uid://8gcrak5ppewy" path="res://Snowplate.png" id="1_0xm2m"]
+[ext_resource type="Script" uid="uid://btq80s5ehuyj" path="res://character.gd" id="2_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://cjw36fui2u3xq" path="res://LisaLeft.png" id="2_h2yge"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_7dm0k"]
+radius = 2.0
+height = 10.0
+
 [node name="main" type="Node2D" unique_id=737639868]
+
+[node name="Snowplate" type="Sprite2D" parent="." unique_id=498350981]
+position = Vector2(46, 27)
+texture = ExtResource("1_0xm2m")
+
+[node name="Character" type="CharacterBody2D" parent="." unique_id=1666184034]
+position = Vector2(55, 28)
+script = ExtResource("2_1bvp3")
+
+[node name="LisaLeftSprite" type="Sprite2D" parent="Character" unique_id=620678084]
+texture = ExtResource("2_h2yge")
+
+[node name="CollisionShape" type="CollisionShape2D" parent="Character" unique_id=1751197395]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_7dm0k")
