@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://bgr8pjgygqxkr"]
+
+[ext_resource type="Script" uid="uid://86fnnd6fkkxe" path="res://Scripts/lock.gd" id="1_dhfgy"]
+[ext_resource type="Texture2D" uid="uid://csslhvii7vpl5" path="res://Map/LockSmallClosed.png" id="1_nv4u3"]
+[ext_resource type="Texture2D" uid="uid://codkvrkk4hppq" path="res://Map/LockSmallOpen.png" id="2_dhfgy"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_nytcm"]
+
+[node name="Lock" type="Area2D" unique_id=508100697]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("1_dhfgy")
+lock_code = Array[int]([1, 2, 3, 0])
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=510605157]
+shape = SubResource("CircleShape2D_nytcm")
+
+[node name="LockSmallClosed" type="Sprite2D" parent="." unique_id=1127900054]
+position = Vector2(-3, -3)
+texture = ExtResource("1_nv4u3")
+centered = false
+
+[node name="LockSmallOpen" type="Sprite2D" parent="." unique_id=1978542055]
+visible = false
+position = Vector2(-5, -3)
+texture = ExtResource("2_dhfgy")
+centered = false
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="area_exited" from="." to="." method="_on_area_exited"]

@@ -1,5 +1,6 @@
 extends CharacterBody2D
 
+@onready var lisa_left_sprite: Sprite2D = $LisaLeftSprite
 
 const SPEED = 10.0
 const JUMP_VELOCITY = -400.0
@@ -22,4 +23,8 @@ func _physics_process(_delta: float) -> void:
 	else:
 		velocity = Vector2.ZERO
 
+	if velocity.x > 0:
+		lisa_left_sprite.flip_h = true
+	elif velocity.x < 0:
+		lisa_left_sprite.flip_h = false
 	move_and_slide()

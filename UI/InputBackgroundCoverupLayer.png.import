@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://8gcrak5ppewy"
-path="res://.godot/imported/Snowplate.png-a611e2f6eaf611667593d900ba431ab4.ctex"
+uid="uid://bphmfixe1wi3i"
+path="res://.godot/imported/InputBackgroundCoverupLayer.png-97c6acfe39752f3de53a87dd8f1c3c64.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Snowplate.png"
-dest_files=["res://.godot/imported/Snowplate.png-a611e2f6eaf611667593d900ba431ab4.ctex"]
+source_file="res://UI/InputBackgroundCoverupLayer.png"
+dest_files=["res://.godot/imported/InputBackgroundCoverupLayer.png-97c6acfe39752f3de53a87dd8f1c3c64.ctex"]
 
 [params]
 

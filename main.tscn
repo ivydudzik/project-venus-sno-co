@@ -1,26 +1,423 @@
 [gd_scene format=3 uid="uid://dtxhm8vm6vmu4"]
 
-[ext_resource type="Texture2D" uid="uid://8gcrak5ppewy" path="res://Snowplate.png" id="1_0xm2m"]
-[ext_resource type="Script" uid="uid://btq80s5ehuyj" path="res://character.gd" id="2_1bvp3"]
-[ext_resource type="Texture2D" uid="uid://cjw36fui2u3xq" path="res://LisaLeft.png" id="2_h2yge"]
+[ext_resource type="Texture2D" uid="uid://8gcrak5ppewy" path="res://Map/Snowplate.png" id="1_0xm2m"]
+[ext_resource type="Texture2D" uid="uid://d1gtqm0aiebwf" path="res://Map/ScreenSnow.png" id="2_kek77"]
+[ext_resource type="Texture2D" uid="uid://dps6rec1mfggw" path="res://Map/ScreenIce.png" id="3_4c57u"]
+[ext_resource type="Texture2D" uid="uid://ddbpsknig2u6i" path="res://Map/Prettyflower.png" id="4_efxa6"]
+[ext_resource type="Texture2D" uid="uid://c1l206jogldy4" path="res://Map/SnowTunnelEntry.png" id="5_dg77c"]
+[ext_resource type="Texture2D" uid="uid://cydd8w7yvvnah" path="res://Map/FlowerCountingClue.png" id="6_a6jrf"]
+[ext_resource type="Texture2D" uid="uid://cmrpn1vhcf7x1" path="res://UI/UIModel.png" id="6_w48qg"]
+[ext_resource type="Texture2D" uid="uid://bdqreigyeeo2d" path="res://Map/FrozenFish.png" id="7_xuqvo"]
+[ext_resource type="Texture2D" uid="uid://xbtlgil66f8l" path="res://UI/SliderPip.png" id="8_ycdy4"]
+[ext_resource type="Texture2D" uid="uid://chd2hu8mif55g" path="res://UI/InputBackgroundLayer.png" id="9_1u8w0"]
+[ext_resource type="PackedScene" uid="uid://bgr8pjgygqxkr" path="res://Scenes/lock.tscn" id="9_qsp4k"]
+[ext_resource type="Texture2D" uid="uid://bb6qoxm66l4lh" path="res://UI/SliderPanel.png" id="9_w48qg"]
+[ext_resource type="Texture2D" uid="uid://bphmfixe1wi3i" path="res://UI/InputBackgroundCoverupLayer.png" id="10_0odxb"]
+[ext_resource type="Texture2D" uid="uid://bcyuiai2wxdq" path="res://UI/CheckButton.png" id="10_dg77c"]
+[ext_resource type="PackedScene" uid="uid://c0iurneq0n4ak" path="res://Scenes/character.tscn" id="10_kq58d"]
+[ext_resource type="Script" uid="uid://cu1rogoss3a10" path="res://lock_interface.gd" id="11_seu75"]
+[ext_resource type="Texture2D" uid="uid://c2un70twxopum" path="res://UI/ClearButton.png" id="11_ycdy4"]
+[ext_resource type="Texture2D" uid="uid://7vks4iuu5kp4" path="res://UI/EscapeButton.png" id="12_w48qg"]
+[ext_resource type="Texture2D" uid="uid://kqqnbljjgad4" path="res://UI/PawPanel.png" id="14_vivmo"]
+[ext_resource type="Texture2D" uid="uid://c4bwdp4tuvkr8" path="res://UI/PawEmpty.png" id="15_yaehf"]
+[ext_resource type="Script" uid="uid://64u85yfyruye" path="res://Scripts/pawmask.gd" id="16_074og"]
+[ext_resource type="Texture2D" uid="uid://cq6gsivvhvfsq" path="res://UI/PawFull.png" id="17_cegan"]
+[ext_resource type="Texture2D" uid="uid://ci0sfykvlr0u7" path="res://UI/SuccessIndicator.png" id="17_lswn8"]
+[ext_resource type="Texture2D" uid="uid://byhi0hvawl74y" path="res://UI/FailIndicator.png" id="18_a6jrf"]
+[ext_resource type="Texture2D" uid="uid://ivnsdekc20ui" path="res://UI/BlankIndicator.png" id="19_xuqvo"]
+[ext_resource type="Texture2D" uid="uid://bwq4tc358h300" path="res://UI/LockMedOpen.png" id="20_qsp4k"]
+[ext_resource type="Texture2D" uid="uid://bsgxr6s27uh1g" path="res://UI/LockMedClosed.png" id="21_kq58d"]
+[ext_resource type="Texture2D" uid="uid://cek1yu4jc348v" path="res://new_noise_texture_2d.tres" id="21_xuqvo"]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_7dm0k"]
-radius = 2.0
-height = 10.0
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7mycd"]
+content_margin_top = 3.0
+texture = ExtResource("9_w48qg")
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_h2yge"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1bvp3"]
 
 [node name="main" type="Node2D" unique_id=737639868]
 
-[node name="Snowplate" type="Sprite2D" parent="." unique_id=498350981]
+[node name="Decor" type="Node2D" parent="." unique_id=838229024]
+
+[node name="Snowplate" type="Sprite2D" parent="Decor" unique_id=498350981]
+visible = false
 position = Vector2(46, 27)
 texture = ExtResource("1_0xm2m")
+centered = false
 
-[node name="Character" type="CharacterBody2D" parent="." unique_id=1666184034]
+[node name="ScreenSnow" type="Sprite2D" parent="Decor" unique_id=770748581]
+texture = ExtResource("2_kek77")
+centered = false
+
+[node name="ScreenIce" type="Sprite2D" parent="Decor" unique_id=1867878766]
+texture = ExtResource("3_4c57u")
+centered = false
+
+[node name="Prettyflower" type="Sprite2D" parent="Decor" unique_id=1150262560]
+position = Vector2(22, 13)
+texture = ExtResource("4_efxa6")
+centered = false
+
+[node name="UiModel" type="Sprite2D" parent="Decor" unique_id=1364444922]
+visible = false
+modulate = Color(1, 1, 1, 0.19215687)
+position = Vector2(46, 27)
+texture = ExtResource("6_w48qg")
+centered = false
+
+[node name="Clues" type="Node2D" parent="." unique_id=637831847]
+
+[node name="FlowerCountingClue" type="Sprite2D" parent="Clues" unique_id=251843228]
+position = Vector2(41, 32)
+texture = ExtResource("6_a6jrf")
+centered = false
+
+[node name="Interactables" type="Node2D" parent="." unique_id=707833695]
+
+[node name="FrozenFish" type="Sprite2D" parent="Interactables" unique_id=1314541612]
+position = Vector2(73, 14)
+texture = ExtResource("7_xuqvo")
+centered = false
+
+[node name="SnowTunnelEntry" type="Sprite2D" parent="Interactables" unique_id=1292070925]
+visible = false
+position = Vector2(73, 44)
+texture = ExtResource("5_dg77c")
+centered = false
+
+[node name="Lock" parent="Interactables" unique_id=508100697 instance=ExtResource("9_qsp4k")]
+position = Vector2(59, 49)
+lock_code = Array[int]([4, 3, 1, 5])
+
+[node name="Character" parent="." unique_id=623185798 instance=ExtResource("10_kq58d")]
 position = Vector2(55, 28)
-script = ExtResource("2_1bvp3")
 
-[node name="LisaLeftSprite" type="Sprite2D" parent="Character" unique_id=620678084]
-texture = ExtResource("2_h2yge")
+[node name="Lock Interface" type="CanvasLayer" parent="." unique_id=2125384464 node_paths=PackedStringArray("locks", "sliders")]
+visible = false
+script = ExtResource("11_seu75")
+locks = [NodePath("../Interactables/Lock")]
+sliders = [NodePath("Paws/PawSlider1"), NodePath("Paws/PawSlider2"), NodePath("Paws/PawSlider3"), NodePath("Paws/PawSlider4")]
 
-[node name="CollisionShape" type="CollisionShape2D" parent="Character" unique_id=1751197395]
-rotation = 1.5707964
-shape = SubResource("CapsuleShape2D_7dm0k")
+[node name="BG" type="Control" parent="Lock Interface" unique_id=1010873535]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="BackgroundLayer" type="TextureRect" parent="Lock Interface/BG" unique_id=1788421400]
+layout_mode = 0
+offset_right = 92.0
+offset_bottom = 54.0
+texture = ExtResource("9_1u8w0")
+stretch_mode = 2
+
+[node name="CoverLayer" type="TextureRect" parent="Lock Interface/BG" unique_id=850046219]
+layout_mode = 0
+offset_right = 92.0
+offset_bottom = 54.0
+texture = ExtResource("10_0odxb")
+stretch_mode = 2
+
+[node name="PawPanel" type="TextureRect" parent="Lock Interface" unique_id=1339159242]
+offset_left = 6.0
+offset_top = 14.0
+offset_right = 86.0
+offset_bottom = 34.0
+texture = ExtResource("14_vivmo")
+stretch_mode = 2
+
+[node name="Paws" type="Control" parent="Lock Interface" unique_id=1240455462]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="PawSlider1" type="HSlider" parent="Lock Interface/Paws" unique_id=704209585]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 34.0
+offset_right = 24.0
+offset_bottom = 41.0
+focus_neighbor_left = NodePath("../../Buttons/EscapeButton")
+focus_neighbor_top = NodePath("../../Buttons/EscapeButton")
+focus_neighbor_right = NodePath("../PawSlider2")
+focus_neighbor_bottom = NodePath("../../Buttons/ClearButton")
+focus_next = NodePath("../PawSlider2")
+focus_previous = NodePath("../PawSlider4")
+focus_behavior_recursive = 2
+theme_override_icons/grabber = ExtResource("8_ycdy4")
+theme_override_icons/grabber_highlight = ExtResource("8_ycdy4")
+theme_override_icons/grabber_disabled = ExtResource("8_ycdy4")
+theme_override_styles/slider = SubResource("StyleBoxTexture_7mycd")
+theme_override_styles/grabber_area = SubResource("StyleBoxEmpty_h2yge")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxEmpty_1bvp3")
+max_value = 5.0
+value = 2.0
+
+[node name="PawSlider2" type="HSlider" parent="Lock Interface/Paws" unique_id=1658543562]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 34.0
+offset_right = 44.0
+offset_bottom = 41.0
+focus_neighbor_left = NodePath("../PawSlider1")
+focus_neighbor_top = NodePath("../../Buttons/EscapeButton")
+focus_neighbor_right = NodePath("../PawSlider3")
+focus_neighbor_bottom = NodePath("../../Buttons/ClearButton")
+focus_next = NodePath("../PawSlider3")
+focus_previous = NodePath("../PawSlider1")
+focus_behavior_recursive = 2
+theme_override_icons/grabber = ExtResource("8_ycdy4")
+theme_override_icons/grabber_highlight = ExtResource("8_ycdy4")
+theme_override_icons/grabber_disabled = ExtResource("8_ycdy4")
+theme_override_styles/slider = SubResource("StyleBoxTexture_7mycd")
+theme_override_styles/grabber_area = SubResource("StyleBoxEmpty_h2yge")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxEmpty_1bvp3")
+max_value = 5.0
+value = 3.0
+
+[node name="PawSlider3" type="HSlider" parent="Lock Interface/Paws" unique_id=1485593498]
+layout_mode = 0
+offset_left = 47.0
+offset_top = 34.0
+offset_right = 63.0
+offset_bottom = 41.0
+focus_neighbor_left = NodePath("../PawSlider2")
+focus_neighbor_top = NodePath("../../Buttons/EscapeButton")
+focus_neighbor_right = NodePath("../PawSlider4")
+focus_neighbor_bottom = NodePath("../../Buttons/ValidateButton")
+focus_next = NodePath("../PawSlider4")
+focus_previous = NodePath("../PawSlider2")
+focus_behavior_recursive = 2
+theme_override_icons/grabber = ExtResource("8_ycdy4")
+theme_override_icons/grabber_highlight = ExtResource("8_ycdy4")
+theme_override_icons/grabber_disabled = ExtResource("8_ycdy4")
+theme_override_styles/slider = SubResource("StyleBoxTexture_7mycd")
+theme_override_styles/grabber_area = SubResource("StyleBoxEmpty_h2yge")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxEmpty_1bvp3")
+max_value = 5.0
+value = 5.0
+
+[node name="PawSlider4" type="HSlider" parent="Lock Interface/Paws" unique_id=398189014]
+layout_mode = 0
+offset_left = 68.0
+offset_top = 34.0
+offset_right = 84.0
+offset_bottom = 41.0
+focus_neighbor_left = NodePath("../PawSlider3")
+focus_neighbor_top = NodePath("../../Buttons/EscapeButton")
+focus_neighbor_bottom = NodePath("../../Buttons/ValidateButton")
+focus_next = NodePath("../../Buttons/ValidateButton")
+focus_previous = NodePath("../PawSlider3")
+focus_behavior_recursive = 2
+theme_override_icons/grabber = ExtResource("8_ycdy4")
+theme_override_icons/grabber_highlight = ExtResource("8_ycdy4")
+theme_override_icons/grabber_disabled = ExtResource("8_ycdy4")
+theme_override_styles/slider = SubResource("StyleBoxTexture_7mycd")
+theme_override_styles/grabber_area = SubResource("StyleBoxEmpty_h2yge")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxEmpty_1bvp3")
+max_value = 5.0
+value = 1.0
+
+[node name="PawEmpty1" type="TextureRect" parent="Lock Interface/Paws" unique_id=1860248568]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 16.0
+offset_right = 24.0
+offset_bottom = 32.0
+texture = ExtResource("15_yaehf")
+stretch_mode = 2
+
+[node name="PawEmpty2" type="TextureRect" parent="Lock Interface/Paws" unique_id=1308842454]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 16.0
+offset_right = 44.0
+offset_bottom = 32.0
+texture = ExtResource("15_yaehf")
+stretch_mode = 2
+
+[node name="PawEmpty3" type="TextureRect" parent="Lock Interface/Paws" unique_id=584333942]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 16.0
+offset_right = 64.0
+offset_bottom = 32.0
+texture = ExtResource("15_yaehf")
+stretch_mode = 2
+
+[node name="PawEmpty4" type="TextureRect" parent="Lock Interface/Paws" unique_id=1050123285]
+layout_mode = 0
+offset_left = 68.0
+offset_top = 16.0
+offset_right = 84.0
+offset_bottom = 32.0
+texture = ExtResource("15_yaehf")
+stretch_mode = 2
+
+[node name="FullMask1" type="ColorRect" parent="Lock Interface/Paws" unique_id=1871160509 node_paths=PackedStringArray("paw_slider")]
+clip_children = 1
+layout_mode = 0
+offset_left = 8.0
+offset_top = 16.0
+offset_right = 23.0
+offset_bottom = 32.0
+script = ExtResource("16_074og")
+paw_slider = NodePath("../PawSlider1")
+
+[node name="PawFull1" type="TextureRect" parent="Lock Interface/Paws/FullMask1" unique_id=1128812471]
+layout_mode = 0
+offset_right = 16.0
+offset_bottom = 16.0
+texture = ExtResource("17_cegan")
+expand_mode = 4
+stretch_mode = 2
+
+[node name="FullMask2" type="ColorRect" parent="Lock Interface/Paws" unique_id=922114157 node_paths=PackedStringArray("paw_slider")]
+clip_children = 1
+layout_mode = 0
+offset_left = 28.0
+offset_top = 16.0
+offset_right = 44.0
+offset_bottom = 32.0
+script = ExtResource("16_074og")
+paw_slider = NodePath("../PawSlider2")
+
+[node name="PawFull2" type="TextureRect" parent="Lock Interface/Paws/FullMask2" unique_id=1758602552]
+layout_mode = 0
+offset_right = 16.0
+offset_bottom = 16.0
+texture = ExtResource("17_cegan")
+expand_mode = 4
+stretch_mode = 2
+
+[node name="FullMask3" type="ColorRect" parent="Lock Interface/Paws" unique_id=17279074 node_paths=PackedStringArray("paw_slider")]
+clip_children = 1
+layout_mode = 0
+offset_left = 48.0
+offset_top = 16.0
+offset_right = 48.0
+offset_bottom = 32.0
+script = ExtResource("16_074og")
+paw_slider = NodePath("../PawSlider3")
+
+[node name="PawFull3" type="TextureRect" parent="Lock Interface/Paws/FullMask3" unique_id=1482780570]
+layout_mode = 0
+offset_right = 16.0
+offset_bottom = 16.0
+texture = ExtResource("17_cegan")
+expand_mode = 4
+stretch_mode = 2
+
+[node name="FullMask4" type="ColorRect" parent="Lock Interface/Paws" unique_id=175741305 node_paths=PackedStringArray("paw_slider")]
+clip_children = 1
+layout_mode = 0
+offset_left = 68.0
+offset_top = 16.0
+offset_right = 68.0
+offset_bottom = 32.0
+script = ExtResource("16_074og")
+paw_slider = NodePath("../PawSlider4")
+
+[node name="PawFull4" type="TextureRect" parent="Lock Interface/Paws/FullMask4" unique_id=442177533]
+layout_mode = 0
+offset_right = 16.0
+offset_bottom = 16.0
+texture = ExtResource("17_cegan")
+expand_mode = 4
+stretch_mode = 2
+
+[node name="Buttons" type="Control" parent="Lock Interface" unique_id=1626345583]
+layout_mode = 3
+anchors_preset = 0
+focus_behavior_recursive = 2
+
+[node name="ValidateButton" type="TextureButton" parent="Lock Interface/Buttons" unique_id=1689694015]
+layout_mode = 0
+offset_left = 47.0
+offset_top = 43.0
+offset_right = 57.0
+offset_bottom = 48.0
+focus_neighbor_left = NodePath("../ClearButton")
+focus_neighbor_top = NodePath("../../Paws/PawSlider3")
+focus_neighbor_right = NodePath("../../Paws/PawSlider4")
+focus_next = NodePath("../ClearButton")
+focus_previous = NodePath("../ClearButton")
+texture_normal = ExtResource("10_dg77c")
+texture_focused = ExtResource("21_xuqvo")
+
+[node name="ClearButton" type="TextureButton" parent="Lock Interface/Buttons" unique_id=241909577]
+layout_mode = 0
+offset_left = 35.0
+offset_top = 43.0
+offset_right = 45.0
+offset_bottom = 48.0
+focus_neighbor_left = NodePath("../../Paws/PawSlider1")
+focus_neighbor_top = NodePath("../../Paws/PawSlider2")
+focus_neighbor_right = NodePath("../ValidateButton")
+focus_next = NodePath("../ValidateButton")
+focus_previous = NodePath("../ValidateButton")
+texture_normal = ExtResource("11_ycdy4")
+
+[node name="EscapeButton" type="TextureButton" parent="Lock Interface/Buttons" unique_id=1430153855]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 11.0
+offset_bottom = 6.0
+focus_neighbor_right = NodePath("../../Paws/PawSlider1")
+focus_neighbor_bottom = NodePath("../../Paws/PawSlider1")
+focus_next = NodePath("../../Paws/PawSlider1")
+texture_normal = ExtResource("12_w48qg")
+
+[node name="Indicators" type="Control" parent="Lock Interface" unique_id=1268171445]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="SuccessIndicator" type="TextureRect" parent="Lock Interface/Indicators" unique_id=1273143427]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 6.0
+offset_right = 116.0
+offset_bottom = 26.0
+texture = ExtResource("17_lswn8")
+stretch_mode = 2
+
+[node name="FailIndicator" type="TextureRect" parent="Lock Interface/Indicators" unique_id=1538930736]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 6.0
+offset_right = 116.0
+offset_bottom = 26.0
+texture = ExtResource("18_a6jrf")
+stretch_mode = 2
+
+[node name="BlankIndicator" type="TextureRect" parent="Lock Interface/Indicators" unique_id=1754570511]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 6.0
+offset_right = 116.0
+offset_bottom = 26.0
+texture = ExtResource("19_xuqvo")
+stretch_mode = 2
+
+[node name="OpenLockMedium" type="TextureRect" parent="Lock Interface/Indicators" unique_id=626897601]
+visible = false
+layout_mode = 0
+offset_left = 82.0
+offset_right = 162.0
+offset_bottom = 20.0
+texture = ExtResource("20_qsp4k")
+stretch_mode = 2
+
+[node name="ClosedLockMedium" type="TextureRect" parent="Lock Interface/Indicators" unique_id=198086065]
+layout_mode = 0
+offset_left = 82.0
+offset_right = 162.0
+offset_bottom = 20.0
+texture = ExtResource("21_kq58d")
+stretch_mode = 2
+
+[connection signal="pressed" from="Lock Interface/Buttons/ValidateButton" to="Lock Interface" method="_on_validate_button_pressed"]
+[connection signal="pressed" from="Lock Interface/Buttons/ClearButton" to="Lock Interface" method="_on_clear_button_pressed"]
+[connection signal="pressed" from="Lock Interface/Buttons/EscapeButton" to="Lock Interface" method="_on_escape_button_pressed"]

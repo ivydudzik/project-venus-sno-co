@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://biamb2e3ca0ad"
-path="res://.godot/imported/GodotSnoCopalette.png-66999a0d37e784d0bc37a11c6ad26a67.ctex"
+uid="uid://c2un70twxopum"
+path="res://.godot/imported/ClearButton.png-4c74f469963ef7c23e9b9e85aedce21f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://GodotSnoCopalette.png"
-dest_files=["res://.godot/imported/GodotSnoCopalette.png-66999a0d37e784d0bc37a11c6ad26a67.ctex"]
+source_file="res://UI/ClearButton.png"
+dest_files=["res://.godot/imported/ClearButton.png-4c74f469963ef7c23e9b9e85aedce21f.ctex"]
 
 [params]
 

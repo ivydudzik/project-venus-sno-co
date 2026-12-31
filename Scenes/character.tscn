@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://c0iurneq0n4ak"]
+
+[ext_resource type="Script" uid="uid://btq80s5ehuyj" path="res://Scripts/character.gd" id="1_ushfy"]
+[ext_resource type="Texture2D" uid="uid://cjw36fui2u3xq" path="res://Map/LisaLeft.png" id="2_owm7s"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_7dm0k"]
+radius = 2.0
+height = 10.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dhfgy"]
+radius = 2.0
+height = 10.0
+
+[node name="Character" type="CharacterBody2D" unique_id=623185798]
+script = ExtResource("1_ushfy")
+
+[node name="LisaLeftSprite" type="Sprite2D" parent="." unique_id=644623010]
+texture = ExtResource("2_owm7s")
+
+[node name="CollisionShape" type="CollisionShape2D" parent="." unique_id=546603092]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_7dm0k")
+
+[node name="DetectableBody" type="Area2D" parent="." unique_id=1838638285]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectableBody" unique_id=324836773]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_dhfgy")
